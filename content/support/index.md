@@ -1,6 +1,5 @@
 +++
 title = 'Support Me'
-cover = ""
 keywords = ["", ""]
 description = "Support My Work"
 showFullContent = false
@@ -22,7 +21,7 @@ bc1qj2lavszzvd7pnuvkm06stmpktnlvpq2wt2ejxk
 
 # Litecoin 【Ł】
 
-> 0.0005 LTC  
+> 0.0005 LTC
 > **only send from personal wallets (not exchanges)**
 
 ```

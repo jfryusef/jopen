@@ -1,11 +1,17 @@
-{{- $pctx := . -}}
-{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}
-{{- $pages = $pages | first 50 -}}
+{{- $pages := .RegularPages -}}
+
+{{- if .IsHome -}}
+  {{- $pages = where site.RegularPages "Section" "posts" -}}
+{{- end -}}
+
+{{- $pages = first 50 $pages -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
 <rss version="2.0">
   <channel>
-    <title>{{ site.Title }}</title>
-    <link>{{ site.BaseURL }}</link>
+    <title>
+       {{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}
+    </title>
+    <link>{{ .Permalink }}</link>
     <description>{{ site.Params.description | default site.Title }}</description>
     <language>{{ site.LanguageCode | default "en-us" }}</language>
     <generator>Hugo -- gohugo.io</generator>

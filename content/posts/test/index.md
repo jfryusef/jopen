@@ -2,7 +2,6 @@
 title = "Hello World!"
 date = "2025-03-07T23:59:59+03:30"
 dateFormat = "06-01-02" # per-post date formatting‍
-author = "yusef"
 authorTwitter = "" #do not include @
 cover = "image-test.jpg"
 tags = ["tag"]

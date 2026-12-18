@@ -6,4 +6,4 @@ theme = 'terminal'
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
-      unsafe = true
+      unsafe = false

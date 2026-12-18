@@ -1,0 +1,4 @@
+/* Wrap long file paths in prose. Fenced code blocks keep their own scrollbar. */
+.post-content :not(pre) > code {
+  overflow-wrap: anywhere;
+}

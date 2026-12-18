@@ -8,9 +8,7 @@
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
 <rss version="2.0">
   <channel>
-    <title>
-       {{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}
-    </title>
+    <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
     <link>{{ .Permalink }}</link>
     <description>{{ site.Params.description | default site.Title }}</description>
     <language>{{ site.LanguageCode | default "en-us" }}</language>
@@ -22,14 +20,7 @@
       <link>{{ .Permalink }}</link>
       <guid>{{ .Permalink }}</guid>
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
-
-<description>
-  {{ $content := .Content }}
-  {{ $content = replaceRE "<img( [^>]+)>" "<img$1 />" $content }}
-  {{ $content | htmlEscape | safeHTML }}
-</description>
-
-
+      <description>{{ .Content | htmlEscape | safeHTML }}</description>
     </item>
     {{- end }}
   </channel>

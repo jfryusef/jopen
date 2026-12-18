@@ -5,7 +5,7 @@ dateFormat = "06-01-02" # per-post date formatting‍
 author = "yusef"
 authorTwitter = "" #do not include @
 cover = "cover.png"
-tags = ["successful", "software", "markdown", "obsidian", "git", "github", "blog", "hugo", "jopen"]
+tags = ["success", "software", "markdown", "obsidian", "git", "github", "blog", "hugo", "jopen"]
 description = "How I built a blog using just Markdown and Git"
 showFullContent = false
 readingTime = true
@@ -322,4 +322,4 @@ Added an extra payment-method as a HTML comment on my support page:
 
 This way I can un-comment it right before [my country's Internet-blackouts](https://en.wikipedia.org/wiki/Internet_censorship_in_Iran).
 
-> Feel free to share similar projects.
+> Feel free to share similar projects =)

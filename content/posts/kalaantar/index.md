@@ -5,7 +5,7 @@ dateFormat = "06-01-02" # per-post date formatting‍
 author = "yusef"
 authorTwitter = "" # do not include @
 cover = "cover.jpg"
-tags = ["successful", "software", "hardware", "linux", "arch", "obsidian", "gruvbox", "laptop", "thinkpad"]
+tags = ["success", "software", "hardware", "linux", "arch", "obsidian", "gruvbox", "laptop", "thinkpad"]
 description = "Breathing new life into a ThinkPad X230 using Arch + XFCE"
 showFullContent = false
 readingTime = true
@@ -234,4 +234,4 @@ Since I couldn't find any good ones for my usecases, I created [my own Gruvbox O
 
 <!-- TODO: add obsidian-gruvbox-aqua screenshot. -->
 
-> Once again, feel free to share similar projects.
+> Feel free to share similar projects =)

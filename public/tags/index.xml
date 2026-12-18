@@ -171,30 +171,30 @@ Fix: add this kernel boot parameter: &lt;code&gt;intel_idle.max_cstate=1&lt;/cod
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;makepkg -si
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Example packages that I&amp;rsquo;ve installed using &lt;code&gt;pacman&lt;/code&gt; vs &lt;code&gt;yay&lt;/code&gt;:&lt;/p&gt;
 &lt;table&gt;
-  &lt;thead&gt;
-      &lt;tr&gt;
-          &lt;th&gt;pacman&lt;/th&gt;
-          &lt;th&gt;yay&lt;/th&gt;
-      &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-      &lt;tr&gt;
-          &lt;td&gt;&lt;code&gt;sudo pacman -S firefox&lt;/code&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;code&gt;yay -S obsidian&lt;/code&gt;&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;&lt;code&gt;sudo pacman -S obs-studio&lt;/code&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;code&gt;yay -S anydesk-bin&lt;/code&gt;&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;&lt;code&gt;sudo pacman -S qbittorrent&lt;/code&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;code&gt;yay -S hiddify-app-bin&lt;/code&gt;&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;&amp;ndash;snip&amp;ndash;&lt;/td&gt;
-          &lt;td&gt;&amp;ndash;snip&amp;ndash;&lt;/td&gt;
-      &lt;/tr&gt;
-  &lt;/tbody&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;pacman&lt;/th&gt;
+					&lt;th&gt;yay&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;sudo pacman -S firefox&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;yay -S obsidian&lt;/code&gt;&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;sudo pacman -S obs-studio&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;yay -S anydesk-bin&lt;/code&gt;&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;sudo pacman -S qbittorrent&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;yay -S hiddify-app-bin&lt;/code&gt;&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&amp;ndash;snip&amp;ndash;&lt;/td&gt;
+					&lt;td&gt;&amp;ndash;snip&amp;ndash;&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h2 id=&#34;tweaking-things&#34;&gt;Tweaking things&lt;/h2&gt;
 &lt;h3 id=&#34;keyboard-shortcuts&#34;&gt;Keyboard shortcuts&lt;/h3&gt;
@@ -241,7 +241,7 @@ Fix: add this kernel boot parameter: &lt;code&gt;intel_idle.max_cstate=1&lt;/cod
 &lt;p&gt;Since I couldn&amp;rsquo;t find any good ones for my usecases, I created &lt;a href=&#34;https://github.com/jfryusef/obsidian-gruvbox-aqua&#34;&gt;my own Gruvbox Obsidian theme&lt;/a&gt; that uses the &lt;a href=&#34;https://github.com/kepano/obsidian-minimal&#34;&gt;Style Settings plugin&lt;/a&gt; to convert style tweaks to CSS.&lt;/p&gt;
 &lt;!-- TODO: add obsidian-gruvbox-aqua screenshot. --&gt;
 &lt;blockquote&gt;
-&lt;p&gt;Once again, feel free to share similar projects.&lt;/p&gt;
+&lt;p&gt;Feel free to share similar projects =)&lt;/p&gt;
 &lt;/blockquote&gt;
 
 </description>
@@ -418,7 +418,7 @@ I added the following content to the file:&lt;/p&gt;
 &lt;p&gt;I made a logo using &lt;a href=&#34;https://patorjk.com/software/taag/#p=display&amp;amp;f=Pagga&amp;amp;t=jopen&amp;amp;x=none&amp;amp;w=40&#34;&gt;this ASCII-art generator&lt;/a&gt; and created &lt;code&gt;content/_index.md&lt;/code&gt; with this content:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-markdown&#34; data-lang=&#34;markdown&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;---
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;title: &amp;#34;&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;title&lt;/span&gt;: &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;---
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
@@ -437,7 +437,7 @@ I added the following content to the file:&lt;/p&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;---
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&amp;lt;!-- more --&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#75715e&#34;&gt;&amp;lt;!-- more --&amp;gt;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;e-not-by-ai-badge-in-the-footer&#34;&gt;E. &lt;del&gt;not-by-AI badge in the footer&lt;/del&gt;&lt;/h2&gt;
 &lt;p&gt;After putting &lt;code&gt;Written-By-a-Human-Not-AI-Badge-black.svg&lt;/code&gt; in &lt;code&gt;static/images&lt;/code&gt;, here is the content of my &lt;code&gt;themes/terminal/layouts/partials/footer.html&lt;/code&gt;:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-html&#34; data-lang=&#34;html&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&amp;lt;&lt;span style=&#34;color:#f92672&#34;&gt;footer&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;class&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;footer&amp;#34;&lt;/span&gt;&amp;gt;
@@ -501,7 +501,7 @@ I added the following content to the file:&lt;/p&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#75715e&#34;&gt;--&amp;gt;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;This way I can un-comment it right before &lt;a href=&#34;https://en.wikipedia.org/wiki/Internet_censorship_in_Iran&#34;&gt;my country&amp;rsquo;s Internet-blackouts&lt;/a&gt;.&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;Feel free to share similar projects.&lt;/p&gt;
+&lt;p&gt;Feel free to share similar projects =)&lt;/p&gt;
 &lt;/blockquote&gt;
 
 </description>

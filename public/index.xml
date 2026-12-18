@@ -17,13 +17,13 @@
   
   &lt;p&gt;someone gave me a msi 845pe for free to do whatever i want with it, i decided to install a lightweight linux, plug a web-cam and make it a theft-detector, so when something suddenly moves, a telegram-bot would send me a warning-message.&lt;/p&gt;
 &lt;p&gt;it had a intel-celeron 2.40ghz/128/400 cpu that i renewed its thermal paste with arctic-mx4 alogside its chipset as well.
-&lt;img src=&#34;cpu.jpg&#34; alt=&#34;cpu&#34; /&gt;
+&lt;img src=&#34;cpu.jpg&#34; alt=&#34;intel cpu&#34; /&gt;
 it also had a 512mb kingston ddr1 inside one of its two 1gb-max ram slots. enough for my lightweight task and os.
-&lt;img src=&#34;ram.jpg&#34; alt=&#34;ram&#34; /&gt;&lt;/p&gt;
-&lt;p&gt;i bought a power-cord for 2$ to plug its 220v-to-300w power-supply to wall, then connected its main-20pin and cpu-4pin to the motherboard.
-&lt;img src=&#34;20pin.jpg&#34; alt=&#34;20pin&#34; /&gt;
-&lt;img src=&#34;4pin.jpg&#34; alt=&#34;4pin&#34; /&gt;&lt;/p&gt;
-&lt;p&gt;now i can turn it on via short-circuting pwsw in jfp1 using my screw-driver
+&lt;img src=&#34;ram.jpg&#34; alt=&#34;kingston ram&#34; /&gt;&lt;/p&gt;
+&lt;p&gt;i bought a power-cord for 2$ to plug its 300w power-supply to wall, then connected its main-20pin and cpu-4pin to the motherboard.
+&lt;img src=&#34;20pin.jpg&#34; alt=&#34;20 pin&#34; /&gt;
+&lt;img src=&#34;4pin.jpg&#34; alt=&#34;4 pin&#34; /&gt;&lt;/p&gt;
+&lt;p&gt;now i can turn it on via short-circuting pwsw in jfp1 using a screw-driver
 &lt;img src=&#34;pwsw.jpg&#34; alt=&#34;pwsw&#34; /&gt;&lt;/p&gt;
 &lt;p&gt;i made sure it boots even without an os using a vga cable + vga to hdmi
 &lt;img src=&#34;vga2hdmi.jpg&#34; alt=&#34;vga2hdmi&#34; /&gt;&lt;/p&gt;

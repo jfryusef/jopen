@@ -7,14 +7,14 @@ hideComments = false
 draft = false
 +++
 
-![A portrait of me](avatar.jpeg)  
+![A portrait of me](avatar.jpg)  
 
 # Who am I?
 I'm yusef. I was born in 2002, and I’m currently a sixth-grade teacher in Tehran (GMT +03:30). Right now I'm trying to self-study computer-science in my free time.
 
 ## Contact me
 
-[This is my GitHub](https://github.com/jfryusef). You can find me pretty much everywhere on the internet under the username `jfryusef` and `mail [at] jfryusef [dot] link`.  
+[This is my GitHub.](https://github.com/jfryusef) You can find me pretty much everywhere on the internet under the username `jfryusef` and `mail [at] jfryusef [dot] link`.  
 
 ### Support me
 If you'd like to support my work; Here is the URL to [my cryptocurrency-wallet address](https://www.jfryusef.link/support/). no pressure, just there if you want it.

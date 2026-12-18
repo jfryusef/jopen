@@ -16,15 +16,15 @@ draft = true
 someone gave me a msi 845pe for free to do whatever i want with it, i decided to install a lightweight linux, plug a web-cam and make it a theft-detector, so when something suddenly moves, a telegram-bot would send me a warning-message.
 
 it had a intel-celeron 2.40ghz/128/400 cpu that i renewed its thermal paste with arctic-mx4 alogside its chipset as well.
-![cpu](cpu.jpg)
+![intel cpu](cpu.jpg)
 it also had a 512mb kingston ddr1 inside one of its two 1gb-max ram slots. enough for my lightweight task and os. 
-![ram](ram.jpg)
+![kingston ram](ram.jpg)
 
-i bought a power-cord for 2$ to plug its 220v-to-300w power-supply to wall, then connected its main-20pin and cpu-4pin to the motherboard. 
-![20pin](20pin.jpg)
-![4pin](4pin.jpg)
+i bought a power-cord for 2$ to plug its 300w power-supply to wall, then connected its main-20pin and cpu-4pin to the motherboard. 
+![20 pin](20pin.jpg)
+![4 pin](4pin.jpg)
 
-now i can turn it on via short-circuting pwsw in jfp1 using my screw-driver
+now i can turn it on via short-circuting pwsw in jfp1 using a screw-driver
 ![pwsw](pwsw.jpg)
 
 i made sure it boots even without an os using a vga cable + vga to hdmi

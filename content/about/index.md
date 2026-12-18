@@ -1,6 +1,5 @@
 +++
 title = 'About Me'
-keywords = ["", ""]
 description = "Who am I?"
 showFullContent = false
 hideComments = false

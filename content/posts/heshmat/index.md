@@ -2,7 +2,6 @@
 title = "making a crappy theft-detector via an old motherbord"
 date = "2026-09-17T18:00:00+03:30"
 dateFormat = "06-01-02" # per-post date formatting‍
-authorTwitter = "" # do not include @
 cover = "cover.jpg"
 tags = ["failure", "hardware", "linux", "motherboard"]
 description = "the most sophisticated theft-detector ever using a 2004 msi motherboard"

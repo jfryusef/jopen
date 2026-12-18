@@ -1,0 +1,11 @@
+{{- with .Page.Resources.GetMatch .Destination -}}
+<img
+	src="{{ .Permalink }}"
+	width="{{ .Width }}"
+	height="{{ .Height }}"
+	alt="{{ $.PlainText }}"
+	loading="lazy"
+/>
+{{- else -}}
+<img src="{{ .Destination }}" alt="{{ .PlainText }}" />
+{{- end -}}

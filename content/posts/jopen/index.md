@@ -2,7 +2,6 @@
 title = "How I Made jopen?"
 date = "2025-07-06T18:00:00+03:30"
 dateFormat = "06-01-02" # per-post date formatting‍
-authorTwitter = "" #do not include @
 cover = "cover.png"
 tags = ["success", "software", "markdown", "obsidian", "git", "github", "blog", "hugo", "jopen"]
 description = "How I built a blog using just Markdown and Git"

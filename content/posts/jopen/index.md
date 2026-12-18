@@ -124,7 +124,6 @@ title = "How I made jopen?"
 date = "2025-06-20T18:00:00+03:30"
 # per-post date formatting‍:
 dateFormat = "06-01-02"
-author = "yusef"
 cover = "cover.png"
 tags = ["software", "markdown", "obsidian", "git", "github", "blog", "hugo", "jopen"]
 description = "How I built a blog using just Markdown and Git"
@@ -314,6 +313,8 @@ Added an extra payment-method as a HTML comment on my support page:
 
 This way I can un-comment it right before [my country's Internet-blackouts](https://en.wikipedia.org/wiki/Internet_censorship_in_Iran).
 
-> Feel free to share similar projects =)
+### H. Cleaning things up
 
-##
+Remember the custom RSS template I made in update B? Apparently, all 20 of my RSS feeds were identical! I fixed the template so each tag gets its own relevant posts. Don't ask me how...
+
+> Feel free to share similar projects =)

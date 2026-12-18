@@ -1,0 +1,2 @@
+{{- $image := .Page.Resources.Get .Destination -}}
+<img src="{{ with $image }}{{ .Permalink }}{{ else }}{{ .Destination }}{{ end }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>

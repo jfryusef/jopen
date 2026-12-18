@@ -1,0 +1,21 @@
+# Hugo
+/public/
+/resources/_gen/
+/.hugo_build.lock
+
+# Editors
+/.obsidian/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Local database
+/rpsSaved*

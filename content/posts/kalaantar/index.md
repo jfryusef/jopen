@@ -24,15 +24,15 @@ While on Arch + XFCE, it dropped to under 1GB:
 
 Here is how.
 
-# Hardware
+## Hardware
 
-Bofor installing Linux, I wanted to replace the thermal paste on the CPU and also swap the coin battery. This way, booting without the main battery (which was the upgraded 9-cell version, but completely dead anyway) would not require  manually setting the date and time every time.
+Bofor installing Linux, I wanted to replace the thermal paste on the CPU and also swap the coin battery. This way, booting without the main battery (which was the upgraded 9-cell version, but completely dead anyway) would not require manually setting the date and time every time.
 
 ![Real Time Clock Error](coin-battery-error.jpg)
 
 Alright, you got me. I had no reason to tear the whole thing apart. I just wanted to =)
 
-## Let the tear-down begin
+### Let the tear-down begin
 
 ![In the middle of it tearup](tearup.jpg)
 
@@ -48,9 +48,9 @@ And replaced it with new paste (probably a little too much):
 
 ![CPU with the new thermal paste](cpu-newpaste.jpg)
 
-# Software
+## Software
 
-## Installing Arch
+### Installing Arch
 
 With the help of the [Arch Wiki](https://wiki.archlinux.org/), I went to [the official Arch Linux download page](https://archlinux.org/download/), picked a mirror close to my location, and downloaded **`archlinux-2025.08.01-x86_64.iso`** (around 900MB).
 
@@ -59,27 +59,27 @@ Then I plugged in a USB drive (8GB was enough) and opened [Rufus](https://rufus.
 - **Device**: my USB stick
 - **Boot selection**: `archlinux-2025.08.01-x86_64.iso`
 - **Partition scheme**: `GPT`
-- **Target system**: `UEFI (non-CSM)`  
+- **Target system**: `UEFI (non-CSM)`
 
 Then I clicked **START** and selected **Write in ISO Image Mode (Recommended)**
 
 After that, I switched the BIOS mode from Legacy to UEFI because apparently it's the less painful option nowadays.
 
-### archinstall
+#### archinstall
 
 After booting into Arch ISO, I connected to Wi-Fi using the `iwctl` network configuration tool.
 
-Then I typed  `archinstall` to go to the guided installer. Because I'm not a wierdo.
+Then I typed `archinstall` to go to the guided installer. Because I'm not a wierdo.
 
 These were my settings:
 
 - **Language/keyboard**: en_US (added Persian later)
 - **mirror regions:**:
-  - ~~Iran~~ (failed at first attempt)
-  - Germany
-  - Netherlands
-  - Sweden
-  - Finland
+    - ~~Iran~~ (failed at first attempt)
+    - Germany
+    - Netherlands
+    - Sweden
+    - Finland
 
 ![archinstall mirrors](archinstall-mirrors.jpg)
 
@@ -102,11 +102,12 @@ Then I hit **Install**.
 
 Once the installation finished, I rebooted the system and removed the USB drive. XFCE booted correctly and I could log in immediately.
 
-### The hard-freeze problem
+#### The hard-freeze problem
+
 Appearently, sometimes some old ThinkPads on modern Linux kernels hard-freeze because of aggressive C-states. Mine had it too.  
 Fix: add this kernel boot parameter: `intel_idle.max_cstate=1`
 
-## Installing stuff
+### Installing stuff
 
 I opened a terminal and installed these packages:
 
@@ -114,7 +115,7 @@ I opened a terminal and installed these packages:
   (built-in documentation system for commands)
 
 - sudo pacman -S `fwupd`  
-  (firmware updater)  
+  (firmware updater)
 
 - sudo pacman -S `bluez` `bluez-utils`  
   (Bluetooth stack)
@@ -139,52 +140,58 @@ Then I enabled the required services:
 ```bash
 systemctl --user enable -- now pipewire pipewire-pulse wireplumber
 ```
+
 ```bash
 sudo systemctl enable --now bluetooth
 ```
+
 ```bash
 sudo timedatectl set-ntp true
 ```
+
 I also needed an AUR helper, so I installed yay:
+
 ```bash
 sudo pacman -S --needed git base-devel
 ```
+
 ```bash
 git clone https://aur.archlinux.org/yay.git
 ```
+
 ```bash
 cd yay
 makepkg -si
 ```
+
 Example packages that I've installed using `pacman` vs `yay`:
 
-| pacman | yay |
-| - | - |
-| `sudo pacman -S firefox` | `yay -S obsidian` |
-| `sudo pacman -S obs-studio` | `yay -S anydesk-bin` |
+| pacman                       | yay                      |
+| ---------------------------- | ------------------------ |
+| `sudo pacman -S firefox`     | `yay -S obsidian`        |
+| `sudo pacman -S obs-studio`  | `yay -S anydesk-bin`     |
 | `sudo pacman -S qbittorrent` | `yay -S hiddify-app-bin` |
-| --snip-- | --snip-- |
+| --snip--                     | --snip--                 |
 
-## Tweaking things
+### Tweaking things
 
-### Keyboard shortcuts
+#### Keyboard shortcuts
 
 - `Alt+T`: terminal (`xfce4-terminal`)
 - `Super`: application finder (`xfce4-appfinder`)
 - `Super+E`: Thunar (`thunar`)
-- [ThinkVantage](https://en.wikipedia.org/wiki/ThinkVantage_Technologies) button (`Launch1`): logout menu (`xfce4-session-logout`)  
+- [ThinkVantage](https://en.wikipedia.org/wiki/ThinkVantage_Technologies) button (`Launch1`): logout menu (`xfce4-session-logout`)
 
 I also changed the volume step size to 10% in `xfce4-pulseaudio-plugin`.
 
+#### Workspace shortcut
 
-### Workspace shortcut
-
-- `Alt+1`: workspace 1  
-- `Alt+2`: workspace 2  
-- `Alt+3`: workspace 3  
+- `Alt+1`: workspace 1
+- `Alt+2`: workspace 2
+- `Alt+3`: workspace 3
 - `Alt+4`: workspace 4
 
-### Winndows management
+#### Winndows management
 
 - `Alt+F`: maximize window
 - `Alt+Up`: tile window to the left
@@ -192,11 +199,11 @@ I also changed the volume step size to 10% in `xfce4-pulseaudio-plugin`.
 - `Alt+Page Up`: tile window to the top-left
 - `Alt+Page Down`: tile window to the top-right
 - `Alt+Left`: tile window to the bottom-left
-- `Alt+Right`: tile window to the bottom-right  
+- `Alt+Right`: tile window to the bottom-right
 
 (later regretted using Alt+Left and Alt+Right because they interfere with browser navigation shortcuts. But I kept using them anyway.)
 
-## Ricing?
+### Ricing?
 
 I used [Open Sans](https://github.com/googlefonts/opensans) + [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) as my main fonts, and [Gruvbox](https://github.com/morhetz/gruvbox) as the primary color palatte using [this GTK theme](https://github.com/Fausto-Korpsvart/Gruvbox-GTK-Theme).
 
@@ -206,7 +213,7 @@ These:
 
 ![Panel items](panel-items.png)
 
- are the items on my panel (a 24px bottom row):
+are the items on my panel (a 24px bottom row):
 
 ![Panel screenshot](panel.png)
 
@@ -227,7 +234,7 @@ sudo systemctl enable ly.service
 
 I also installed [this Gruvbox Firefox theme](https://addons.mozilla.org/en-US/firefox/addon/gruvboxgruvboxgruvboxgruvboxgr/) and [this Gruvbox VS Code theme](https://github.com/jdinhify/vscode-theme-gruvbox).
 
-###  My Obsidian theme
+#### My Obsidian theme
 
 Since I couldn't find any good ones for my usecases, I created [my own Gruvbox Obsidian theme](https://github.com/jfryusef/obsidian-gruvbox-aqua) that uses the [Style Settings plugin](https://github.com/kepano/obsidian-minimal) to convert style tweaks to CSS.
 

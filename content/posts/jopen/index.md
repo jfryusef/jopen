@@ -19,7 +19,7 @@ Here's how I made it:
 
 ---
 
-# Tools & workflow
+## Tools & workflow
 
 - [~~Obsidian~~](https://obsidian.md/) for writing posts & local Markdown management
 - [GitHub](https://github.com/) for cloud-based version control + repo hosting
@@ -29,13 +29,13 @@ Here's how I made it:
 
 Every push to GitHub updates the blog via Cloudflare and every comment shows up on GitHub as well.
 
-# Setup
+## Setup
 
-## A. Buying a domain
+### A. Buying a domain
 
 This was the only step in which I paid for something, purchasing this `.link` domain for ~$10 a year. But there were cheaper (even free) options as well.
 
-## B. Hugo site and Terminal theme
+### B. Hugo site and Terminal theme
 
 I customized the font family to [JetBrains Mono](https://www.jetbrains.com/lp/mono/) and the color scheme to gruvbox-dark-hard-aqua using the [Terminal CSS customizer](https://panr.github.io/terminal-css/), and chose ~~#282828~~ `#1d2021` as the background, `#ebdbb2` as the foreground, and `#689d6a` as the accent color. This generated a `.css` file, a **favicon**, and an **OG image** that I added to the site.
 
@@ -78,15 +78,15 @@ url = "https://www.google.com/search?q=site%3Ajfryusef.link+QUERY"
 weight = 30
 ```
 
-## C. Creating a Git repo and connecting it to GitHub
+### C. Creating a Git repo and connecting it to GitHub
 
 I initialized the local Hugo files in [Git](https://git-scm.com/) and turned on Discussions as a feature on [jopen's GitHub repo](https://github.com/jfryusef/jopen) (so I can use Giscus in step F).
 
-## D. Deploying via Cloudflare Pages
+### D. Deploying via Cloudflare Pages
 
 Added `jfryusef.link` and `www.jfryusef.link` as two custom domains.
 
-## ~~E. Setting up Obsidian~~
+### ~~E. Setting up Obsidian~~
 
 I merged the Obsidian vault root and local files of Hugo, and every once in a while, I push its content to GitHub to sync manually because I couldn't make the [Git Obsidian-plugin](https://github.com/Vinzent03/obsidian-git) to work properly.
 
@@ -135,7 +135,7 @@ readingTime = true
 draft = true
 ```
 
-## F. Enabling Giscus
+### F. Enabling Giscus
 
 Nothing special. I just enabled comments in almost every page, because why not?
 
@@ -156,19 +156,18 @@ Nothing special. I just enabled comments in almost every page, because why not?
 	data-loading="lazy"
 	crossorigin="anonymous"
 	async
->
-</script>
+></script>
 ```
 
 ---
 
-# Updates
+## Updates
 
-## A. Using VS Code instead of Obsidian
+### A. Using VS Code instead of Obsidian
 
 Recently I use [VS Code](https://code.visualstudio.com/) + [this md extension](https://github.com/yzhang-gh/vscode-markdown) and [this Gruvbox theme](https://github.com/jdinhify/vscode-theme-gruvbox) instead of Obsidian for writing posts & local Markdown management. It has built-in GitHub integration as well.
 
-## B. Showing full post content instead of summary in RSS readers
+### B. Showing full post content instead of summary in RSS readers
 
 I noticed the full content of my posts didn't show up on RSS readers, with the help of ChatGPT, I figured out it was because of the Terminal theme. So I made this custom RSS template in `/layouts/_default/rss.xml` which I think overrides the one in `/themes/terminal/layouts/_default/rss.xml`  
 I added the following content to the file:
@@ -205,75 +204,66 @@ I added the following content to the file:
 </rss>
 ```
 
-## C. Using Cloudflare Email Routing
+### C. Using Cloudflare Email Routing
 
 From now on, cloudflare will forward every email sent to mail@jfryusef.link to my main Gmail inbox. This way people can't see my actual email address until I answer them.
 
-## D. Adding an intro card on top of my homepage
+### D. Adding an intro card on top of my homepage
 
 I made a logo using [this ASCII-art generator](https://patorjk.com/software/taag/#p=display&f=Pagga&t=jopen&x=none&w=40) and created `content/_index.md` with this content:
 
 ```markdown
 ---
-
 title: ""
-
 ---
 
 ---
 
- ░░░░▀░░░░░░░░░░░░░░░░░░
- ░░▀▀█░█▀█░█▀█░█▀█░█▀█░░
- ░░░░█░█░█░█░█░█▀▀░█░█░░
- ░░░░█░▀▀▀░█▀▀░▀▀▀░▀░▀░░
- ░░▀▀▀░░░░░▀░░░░░░░░░░░░
+░░░░▀░░░░░░░░░░░░░░░░░░
+░░▀▀█░█▀█░█▀█░█▀█░█▀█░░
+░░░░█░█░█░█░█░█▀▀░█░█░░
+░░░░█░▀▀▀░█▀▀░▀▀▀░▀░▀░░
+░░▀▀▀░░░░░▀░░░░░░░░░░░░
 
 # Welcome to my little corner of the Internet =)
 
 jopen is a blog about mostly tech-related projects I do for fun. In fact, [jopen itself is one of them](https://jfryusef.link/posts/jopen/)!  
-I wanted to take notes on the process of my projects, and there was [no reason to keep them private](https://github.com/jfryusef/jopen). So, I made this blog, *to learn in public.*
+I wanted to take notes on the process of my projects, and there was [no reason to keep them private](https://github.com/jfryusef/jopen). So, I made this blog, _to learn in public._
 
 ---
 
 <!-- more -->
-
-
 ```
 
-## E. ~~not-by-AI badge in the footer~~
+### E. ~~not-by-AI badge in the footer~~
 
 After putting `Written-By-a-Human-Not-AI-Badge-black.svg` in `static/images`, here is the content of my `themes/terminal/layouts/partials/footer.html`:
 
 ```html
 <footer class="footer">
+	<!-- Comment section: -->
+	<div class="footer__inner">{{ partial "giscus.html" . }}</div>
 
-  <!-- Comment section: -->
-  <div class="footer__inner">
-    {{ partial "giscus.html" . }}
-  </div>
-
-  <!-- "not by AI" badge: -->
-  <div class="not-by-ai">
-    <a href="https://notbyai.fyi" target="_blank" rel="noopener">
-      <img
-        src="/images/Written-By-a-Human-Not-By-AI-Badge-black.svg"
-        alt="Written by a Human, Not by AI"
-      >
-    </a>
-  </div>
-  
+	<!-- "not by AI" badge: -->
+	<div class="not-by-ai">
+		<a href="https://notbyai.fyi" target="_blank" rel="noopener">
+			<img
+				src="/images/Written-By-a-Human-Not-By-AI-Badge-black.svg"
+				alt="Written by a Human, Not by AI"
+			/>
+		</a>
+	</div>
 </footer>
 
-{{ $menu := resources.Get "js/menu.js" | js.Build }}
-{{ $prism := resources.Get "js/prism.js" | js.Build }}
-
-{{ $bundle := slice $menu $prism | resources.Concat "bundle.js" | resources.Minify }}
+{{ $menu := resources.Get "js/menu.js" | js.Build }} {{ $prism := resources.Get
+"js/prism.js" | js.Build }} {{ $bundle := slice $menu $prism | resources.Concat
+"bundle.js" | resources.Minify }}
 
 <!-- Extended footer section -->
 {{ partial "extended_footer.html" . }}
 ```
 
-## F. [imood](https://www.imood.com) indicator
+### F. [imood](https://www.imood.com) indicator
 
 Edited my `hugo.toml` like this:
 
@@ -289,18 +279,22 @@ theme = 'terminal'
     [markup.goldmark.renderer]
       unsafe = true
 ```
+
 ~~And added this imood-generated-HTML on top of my About page~~
 
 ```html
 <div class="imood">
-    <a href="https://www.imood.com/users/jfryusef">
-        <img src="https://moods.imood.com/display/uname-jfryusef/fg-ebdbb2/trans-1/imood.gif"
-             alt="The current mood of jfryusef at www.imood.com" border="0">
-    </a>
+	<a href="https://www.imood.com/users/jfryusef">
+		<img
+			src="https://moods.imood.com/display/uname-jfryusef/fg-ebdbb2/trans-1/imood.gif"
+			alt="The current mood of jfryusef at www.imood.com"
+			border="0"
+		/>
+	</a>
 </div>
 ```
 
-## G. Intranet-ready [support-page](https://jfryusef.link/support/)
+### G. Intranet-ready [support-page](https://jfryusef.link/support/)
 
 Added an extra payment-method as a HTML comment on my support page:
 
@@ -322,3 +316,5 @@ Added an extra payment-method as a HTML comment on my support page:
 This way I can un-comment it right before [my country's Internet-blackouts](https://en.wikipedia.org/wiki/Internet_censorship_in_Iran).
 
 > Feel free to share similar projects =)
+
+##

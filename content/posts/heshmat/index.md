@@ -1,77 +1,82 @@
 +++
-title = "making a crappy theft-detector via an old motherbord"
-date = "2026-12-18T18:00:00+03:30"
+title = "How Not to Build a Security Camera"
+date = "2026-12-23T18:00:00+03:30"
 dateFormat = "06-01-02" # per-post date formatting‍
 cover = "cover.jpg"
-tags = ["failure", "hardware", "linux", "motherboard"]
-description = "the most sophisticated theft-detector ever using a 2004 msi motherboard"
+tags = ["failure", "hardware", "linux"]
+description = "trying to build a crappy motion detector from an old early-2000s MSI motherboard"
 showFullContent = false
 readingTime = true
 hideComments = false
-draft = true
+draft = false
 +++
 
-someone gave me a msi 845pe for free to do whatever i want with it, i decided to install a lightweight linux, plug a web-cam and make it a theft-detector, so when something suddenly moves, a telegram-bot would send me a warning-message.
+Someone gave me an MSI 845PE Neo (MS-6580) motherboard for free to do whatever i wanted with it. I decided to install a lightweight Linux distro, plug a webcam and make it a theft-detector. So whenever it detected motion when I'm not home, a Telegram bot would send me an alert.
 
-it had a intel-celeron 2.40ghz/128/400 cpu that i renewed its thermal paste with arctic-mx4 alogside its chipset.
+It had an Intel Celeron 2.40 GHz (128 KB L2 cache, 400 MHz FSB) CPU whose thermal paste i replaced with ARCTIC MX-4 alongside its chipset. It also had a 512 MB Kingston DDR RAM module in one of its two DIMM slots, Each supporting up to 1 GB, Hopefully enough for my intended workload and OS.
 
-![intel cpu](cpu.jpg)
-it also had a 512mb kingston ddr1 inside one of its two 1gb-max ram slots. enough for my lightweight task and os.
+## resurrecting the hardware
 
-![kingston ram](ram.jpg)
+I connected its 20-pin ATX power connector and 4-pin CPU (ATX12V) power connector to the motherboard. Then I plugged its 300 W PSU into a wall outlet using the power cord I bought for $2.
 
-i bought a power-cord for 2$ to plug its 300w power-supply to wall, then connected its main-20pin and cpu-4pin to the motherboard.
+Now I can turn it on by *momentarily* shorting the power switch pins in JFP1 using a screwdriver. Because briefly bridging them simulates pressing the computer case's power button:
 
-![20 pin](20pin.jpg)
+![Power switch pins on the JFP1 front-panel header](pwsw.jpg)
 
-![4 pin](4pin.jpg)
+I confirmed that it could POST even without an OS, using a VGA cable and a VGA-to-HDMI adadptor connected to the GeForce4 MX440-T8X (MS-8895):
 
-now i can turn it on via short-circuting pwsw in jfp1 using a screw-driver
+![MS-8895 dedicated graphics card](gpu.jpg)
 
-![pwsw](pwsw.jpg)
+Then I checked if the motherboard supported booting from USB in the BIOS settings. I thought it did, [(according to the manual, documenting USB HDD boot option)](https://manualzz.com/doc/1892279/msi-845pe-neo-ms-6580-motherboard-user-manual), but it didn't:
 
-i made sure it boots even without an os using a vga cable + vga to hdmi adadptor
+![Available boot device options in the motherboard BIOS](usboot.png)
 
-![vga2hdmi](vga2hdmi.jpg)
+I couldn't get the motherboard to boot from my USB flash drive, Only USB FDD as you can see.
 
-then checked if the motherborad support booting from usb in bios
+So I bought a used 40 GB IDE hard drive for $2 to install Linux directly ontp it:
 
-![usboot](usboot.png)
+![40 GB IDE hard drive](hdd.jpg)
 
-i thought id did, but it didnt. only floppy disk
+To do that, I bought a USB-to-IDE adapter for $10 to connect the HDD to my laptop. I also set its jumper to master mode according to the jumper configuration diagram.
 
-so i bought a used 40gb ide-hdd for 2$ to directly put linux on it
+![IDE hard drive jumper configured in master mode](jumper.jpg)
 
-![hdd](hdd.jpg)
+Here is the full picture:
 
-to do that, bought an usb-to-ide cable for 10$ to connect the hdd to laptop.
-also, put it on master-mode
+![IDE HDD connected to my laptop through a USB adapter](ide2usb.jpg)
 
-![jumper-guide](jumper-guide.jpg)
+## trying to install linux
 
-![jumper-master](jumper-master.jpg)
+I downloaded **the 32-bit edition** of antiX 26 Core and tried to install it onto the HDD. Here is how:
 
-![ide2usb](ide2usb.jpg)
+First, on my laptop, I unmounted the mounted partitions on my 8 GB USB drive.
 
-then downloaded antiX-26-Core 32bit and tried to install it permanently onto the hdd. how? first by temporarily live- booting the antiX ISO on my laptop using a 8gb usb-drive:
+Then I wrote the ISO image to the USB drive:
 
-first, on my laptop, i unmounted the USB partitions.
-then wrote the iso on the usb:
+> Instead of `/dev/sda`, correct device can be identified using `lsblk`.
 
 ```bash
 sudo dd if=~/antiX-26_386-core.iso of=/dev/sda bs=4M status=progress conv=fsync
 ```
 
-then i live-booted the antix linux on my laptop using the 8gb usb-drive
+> `conv=fsync` ensures synchronization of the output before `dd` finishes
 
-![liveboot](liveboot.jpg)
+And then I booted into the antiX live enviroment on my laptop using the USB drive:
 
-then i tried to manage the partitioning via `cfdisk` tui. but i got this error:
+![antiX 26 Core running in a live session](liveboot.jpg)
 
-```bash
+## the inevitable failure
+
+When I tried to patition the HDD using the `cfdisk` TUI, I got this error:
+
+```text
 /dev/sdb: fsync device failed: Input/output error
 ```
 
-![alt text](error.jpg)
+![cfdisk displaying an input/output error on the IDE hard drive](error.jpg)
 
-probably because of a broken hdd or broken ide2usb adapter. but both of these things are very hard to find. so the project is officially dead.
+Possibly due to a faulty HDD or USB-to-IDE adapter. but both of these components are very hard to find locally.
+
+So **the project is officially dead.**
+
+> Feel free to share similar projects =)
